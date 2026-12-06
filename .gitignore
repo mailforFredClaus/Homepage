@@ -1,0 +1,6 @@
+# Made by tools/build-index.mjs each time the site is published.
+/files.json
+
+node_modules/
+.DS_Store
+Thumbs.db

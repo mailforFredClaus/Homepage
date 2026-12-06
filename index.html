@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Homepage">
+  <meta name="theme-color" content="#b8d0f5">
+  <title>Homepage</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hello" id="hello">
+      <a href="#/" class="hello-icon" aria-label="Home"><img src="icons/icon-192.png" alt=""></a>
+      <div class="hello-text">
+        <h1>Homepage</h1>
+        <p class="sub">Your files, anywhere.</p>
+      </div>
+      <button class="add" id="addBtn" type="button" aria-label="Add files" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </header>
+
+    <section id="browse">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="Search all files" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </label>
+      <div class="bar">
+        <nav class="crumbs" id="crumbs" aria-label="Folder"></nav>
+        <button class="sort" id="sortBtn" type="button"></button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <article id="viewer" hidden>
+      <div class="viewbar">
+        <a class="pillbtn" id="back" href="#/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg><span id="backText">Back</span>
+        </a>
+        <span class="grow"></span>
+        <a class="pillbtn" id="editLink" target="_blank" rel="noopener" hidden>Edit</a>
+        <a class="pillbtn" id="rawLink">Open file</a>
+      </div>
+      <div class="page">
+        <h2 id="docName"></h2>
+        <p class="docmeta" id="docMeta"></p>
+        <div id="docBody"></div>
+      </div>
+    </article>
+
+    <footer>
+      <button class="status" id="status" type="button"><span class="dot busy" id="statusDot"></span><span id="statusText">Loading your files…</span></button>
+      <div class="install" id="install" hidden>
+        <b>Add this to your Home Screen</b> to open it like an app: tap <b>Share</b> (in iOS 26, tap <b>•••</b> first), then <b>Add to Home Screen</b>.
+      </div>
+      <p class="public">This site is public: anyone who has the link to a file can open it.</p>
+    </footer>
+  </main>
+
+  <div class="overlay" id="addSheet" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+      <h2 id="addTitle">Add to Homepage</h2>
+      <p id="addWhere"></p>
+      <div class="actions">
+        <a class="btn btn-primary" id="uploadLink" target="_blank" rel="noopener">Upload files</a>
+        <a class="btn btn-soft" id="noteLink" target="_blank" rel="noopener">Write a note</a>
+        <a class="btn btn-soft" id="manageLink" target="_blank" rel="noopener">Rename or delete</a>
+        <button class="btn btn-plain" id="addClose" type="button">Close</button>
+      </div>
+      <p class="fine">These open GitHub. New files show up here about a minute after you save them there.</p>
+    </div>
+  </div>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- The app icon. Open it in a browser to preview; the PNGs in icons/ are pictures of this page. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(120% 120% at 20% 10%, #8f9bff 0%, #5b68f2 45%, #3d33c4 100%);
+  }
+  svg { width: var(--s, 74%); height: var(--s, 74%); filter: drop-shadow(0 2.4vmin 3vmin rgba(18, 16, 90, .38)); }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 100 100">
+  <!-- back of the folder, with its tab -->
+  <path d="M8 26a7 7 0 0 1 7-7h20.5a7 7 0 0 1 5.3 2.4l4.4 5.1H85a7 7 0 0 1 7 7V78a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7z" fill="#b9cbf8"/>
+  <!-- a sheet of paper sticking out -->
+  <g transform="rotate(-5 50 50)">
+    <rect x="19" y="13" width="60" height="60" rx="5" fill="#fff"/>
+    <g stroke-width="4.6" stroke-linecap="round">
+      <path d="M28 23.5h22" stroke="#22c55e"/>
+      <path d="M28 33h42" stroke="#facc15"/>
+      <path d="M28 42.5h32" stroke="#10a5f5"/>
+    </g>
+  </g>
+  <!-- front of the folder -->
+  <path d="M8 59a7 7 0 0 1 7-7h70a7 7 0 0 1 7 7v19a7 7 0 0 1-7 7H15a7 7 0 0 1-7-7z" fill="#fff"/>
+  <path d="M8 73v5a7 7 0 0 0 7 7h70a7 7 0 0 0 7-7v-5z" fill="#e9f0fd"/>
+</svg>
+<script>
+  // icon.html?s=58 draws the picture smaller, for the "maskable" icon whose edges get cropped.
+  const s = new URLSearchParams(location.search).get('s');
+  if (s) document.body.style.setProperty('--s', s + '%');
+</script>
+</body>
+</html>
