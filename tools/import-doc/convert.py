@@ -43,7 +43,9 @@ A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
 WP = '{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
 REL = '{http://schemas.openxmlformats.org/package/2006/relationships}'
 
-BYLINE = re.compile(r'^([A-Z][a-z]{2} \d{1,2}, \d{4})(?: · .*)?$')
+# The line under the title: an optional subtitle, the date, then the author's
+# handle. The handle is left out of the page.
+BYLINE = re.compile(r'^((?:[^@]{1,80} · )?[A-Z][a-z]{2} \d{1,2}, \d{4})(?: · .*)?$')
 esc = html.escape
 
 
