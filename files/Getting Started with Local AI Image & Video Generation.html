@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b8d0f5">
+<title>Getting Started with Local AI Image &amp; Video Generation</title>
+<style>
+/* The look of an imported document. convert.py copies this into every page it
+   makes, so each page is one file that needs nothing else. */
+
+:root {
+  --font: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ink: #1d2340;
+  --muted: #5d6685;
+  --blue: #4d5be6;
+  --line: #e6eaf5;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--text);
+  color: var(--ink);
+  background: linear-gradient(180deg, #b8d0f5 0%, #d5e4f8 50%, #e5edf8 100%) fixed;
+}
+a { color: var(--blue); text-underline-offset: 2px; }
+button { font: inherit; color: inherit; }
+
+.shell {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 18px) 14px calc(var(--safe-bottom) + 40px);
+}
+
+/* Top bar */
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.grow { flex: 1; }
+.pill {
+  appearance: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 15px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .8);
+  box-shadow: 0 3px 0 rgba(59, 71, 196, .14);
+  color: var(--blue);
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pill:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(59, 71, 196, .14); }
+.pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pill.back svg { margin-left: -4px; }
+
+/* The page itself */
+.page {
+  padding: 26px 22px 30px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 0 rgba(59, 71, 196, .16), 0 14px 30px rgba(59, 71, 196, .14);
+  font-size: 17px;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+@media (min-width: 700px) { .page { padding: 40px 48px 44px; } }
+
+.page h1, .page h2, .page h3, .page h4 { font-family: var(--font); line-height: 1.22; letter-spacing: -.01em; }
+.page h1 { margin: 0 0 6px; font-size: 30px; font-weight: 900; letter-spacing: -.02em; }
+.page h2 { margin: 2em 0 .55em; padding-top: .9em; border-top: 2px solid #eef1f8; font-size: 24px; font-weight: 900; }
+.page h3 { margin: 1.7em 0 .5em; font-size: 20px; font-weight: 800; }
+.page h4 { margin: 1.5em 0 .4em; font-size: 17px; font-weight: 800; }
+.page h1 + h2, .page .meta + h2 { border-top: 0; padding-top: 0; margin-top: 1.2em; }
+@media (min-width: 700px) { .page h1 { font-size: 36px; } .page h2 { font-size: 26px; } }
+
+.meta { margin: 0 0 1.4em; color: var(--muted); font-family: var(--font); font-size: 14.5px; font-weight: 700; }
+.page p, .page ul, .page ol, .page blockquote, .page pre, .page figure, .page .scroll, .page .math { margin: 0 0 1.05em; }
+.page ul, .page ol { padding-left: 1.45em; }
+.page li { margin: .3em 0; }
+.page li > ul, .page li > ol { margin: .3em 0 0; }
+.page b, .page strong { font-weight: 700; }
+.page > :last-child, .tab > :last-child { margin-bottom: 0; }
+
+.page blockquote { padding: 12px 16px; border-left: 4px solid #b9c5f5; border-radius: 0 12px 12px 0; background: #f4f6fd; }
+.page blockquote > :last-child { margin-bottom: 0; }
+
+.page code { font-family: var(--mono); font-size: .88em; padding: .12em .36em; border-radius: 6px; background: #eef2fb; overflow-wrap: anywhere; }
+.page pre {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f5f7fc;
+  border: 1px solid #e9edf7;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  tab-size: 4;
+}
+.page pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
+.hljs-comment, .hljs-quote { color: #7b849f; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-meta, .hljs-meta .hljs-keyword { color: #b02a8f; }
+.hljs-string, .hljs-regexp, .hljs-meta .hljs-string { color: #1a7f4b; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #a8580c; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #2f55c9; }
+.hljs-type, .hljs-built_in, .hljs-title.class_, .hljs-class .hljs-title { color: #0f6f7c; }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-params { color: #5b3fc4; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* Formulas are pictures; a wide one scrolls sideways instead of shrinking. */
+.math { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; text-align: center; -webkit-overflow-scrolling: touch; }
+.math svg { max-width: none; }
+
+.page figure { text-align: center; }
+.page figure img { max-width: 100%; height: auto; border-radius: 10px; }
+.page figcaption { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.page table { border-collapse: collapse; min-width: 100%; font-size: 15px; line-height: 1.45; }
+.page th, .page td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.page th { border-bottom: 2px solid #cfd8f6; font-family: var(--font); font-weight: 800; }
+.page td p, .page th p { margin: 0 0 .5em; }
+.page td > :last-child, .page th > :last-child { margin-bottom: 0; }
+
+/* Chapters: only one shows at a time (when scripts are off, they all show). */
+.js .tab:not(.on) { display: none; }
+.tab + .tab { margin-top: 3em; }
+.js .tab + .tab { margin-top: 0; }
+.pager { display: flex; gap: 10px; margin-top: 2.4em; padding-top: 1.4em; border-top: 2px solid #eef1f8; }
+.pager a {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #eef2fb;
+  box-shadow: 0 3px 0 #d3dbef;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.pager a:active { transform: translateY(2px); box-shadow: 0 1px 0 #d3dbef; }
+.pager a small { display: block; color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.pager a.next { text-align: right; }
+.pager span { flex: 1; }
+
+/* Contents: a panel that slides in on a phone, a column at the side on a wide screen. */
+.toc {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  padding: calc(var(--safe-top) + 18px) 14px calc(var(--safe-bottom) + 24px) 18px;
+  background: #fff;
+  box-shadow: -18px 0 50px rgba(20, 30, 80, .25);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  transform: translateX(105%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility 0s .22s;
+  font-family: var(--font);
+}
+.toc.open { transform: none; visibility: visible; transition: transform .22s ease; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.toc-head b { font-size: 19px; font-weight: 900; }
+.toc-close { appearance: none; border: 0; width: 36px; height: 36px; border-radius: 12px; background: #eef2fb; color: var(--blue); font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li ul { margin-left: 12px; padding-left: 10px; border-left: 2px solid #e6eaf5; }
+.toc a { display: block; padding: 7px 10px; border-radius: 10px; color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.toc li ul a { font-size: 14px; font-weight: 600; color: var(--muted); padding: 5px 10px; }
+.toc a:hover { background: #f3f5fc; }
+.toc a.on { background: #e9edfd; color: var(--blue); }
+.toc .group { display: block; margin: 14px 10px 4px; color: #8a93b0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.shade { position: fixed; z-index: 15; inset: 0; background: rgba(28, 38, 84, .35); }
+
+@media (min-width: 1240px) {
+  .shell { max-width: 1160px; display: grid; grid-template-columns: minmax(0, 800px) 300px; column-gap: 36px; align-items: start; }
+  .bar { grid-column: 1 / -1; }
+  .toc-open, .toc-close, .shade { display: none !important; }
+  .toc {
+    position: sticky;
+    top: 18px;
+    width: auto;
+    max-height: calc(100vh - 36px);
+    padding: 16px 12px 18px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .66);
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+}
+
+:focus-visible { outline: 3px solid rgba(77, 91, 230, .6); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@media print {
+  body { background: none; }
+  .bar, .toc, .shade, .pager { display: none !important; }
+  .shell { display: block; max-width: none; padding: 0; }
+  .page { box-shadow: none; padding: 0; border-radius: 0; font-size: 11.5pt; }
+  .js .tab:not(.on) { display: block; }
+  .tab + .tab { break-before: page; margin-top: 0; }
+}
+</style>
+</head>
+<body data-title="Getting Started with Local AI Image &amp; Video Generation">
+<div class="shell">
+<div class="bar">
+<a class="pill back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Homepage</a>
+<span class="grow"></span>
+<button class="pill toc-open" type="button">Contents</button>
+</div>
+<main class="page">
+<h1 id="getting-started-with-local-ai-image-video-generation">Getting Started with Local AI Image &amp; Video Generation</h1>
+<p class="meta">Oct 19, 2026</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>Your GPU's VRAM decides which models you can load at all, so check it first and pick models from your tier below. Speed matters less than whether the model fits.</p>
+<p><strong>Check your VRAM.</strong> On Windows, open Task Manager (Ctrl+Shift+Esc) &gt; Performance &gt; GPU and read <strong>Dedicated GPU memory</strong>. Ignore "Shared GPU memory"; that is borrowed system RAM, not real VRAM. You can also type <code>nvidia-smi</code> in Command Prompt.</p>
+<p><strong>Check the rest of the PC.</strong></p>
+<ul><li><strong>System RAM:</strong> 16 GB minimum, 32 GB recommended, because ComfyUI offloads parts of big models into system RAM.</li><li><strong>Disk space:</strong> model files are large, often 5–20 GB each. Put ComfyUI on an SSD with 100 GB or more free.</li><li><strong>GPU brand:</strong> these steps assume NVIDIA. AMD works on Windows now but is newer and less reliable.</li></ul>
+<p><strong>What each VRAM tier can do</strong> (<a href="https://www.earngenix.com/tutorials/vram-hardware-guide-ai-video-comfyui" target="_blank" rel="noopener">video tiers</a>, <a href="https://www.serverman.co.uk/?p=5509" target="_blank" rel="noopener">image tiers</a>):</p>
+<div class="scroll"><table><thead><tr><th>VRAM</th><th>Images</th><th>Video</th></tr></thead><tbody><tr><td>8 GB</td><td>SDXL comfortably; Flux only quantized, and slow</td><td>Wan 2.2 5B, or LTX-2.3 quantized (GGUF), at modest resolution</td></tr><tr><td>12 GB</td><td>Flux.1-dev in fp8; SDXL at full precision</td><td>LTX-2.3 fp8 distilled; Wan 2.2 possible but slow</td></tr><tr><td>16 GB</td><td>Flux at full precision</td><td>LTX-2.3 comfortably; Wan 2.2 14B fp8; HunyuanVideo 1.5 with offloading</td></tr><tr><td>24 GB</td><td>Every current model</td><td>All three video models without tricks</td></tr></tbody></table></div>
+<p><strong>Set expectations.</strong> Images take seconds to a minute or two. Video takes minutes per short clip, even on good cards, so plan to queue a render and walk away.</p>
+<h2 id="install-comfyui">Install ComfyUI</h2>
+<p>Use <a href="https://docs.comfy.org/installation/desktop/overview" target="_blank" rel="noopener">Comfy Desktop</a>, the official installer. It sets up ComfyUI, Python and every dependency for you, so there is nothing to configure by hand. It needs Windows 10 or later, about 4.85 GB per install, and 8 GB of RAM (16 GB recommended).</p>
+<ol><li><strong>Update your NVIDIA driver</strong> through the NVIDIA app before you start.</li><li><strong>Download and run the installer</strong> from <a href="https://comfy.org/download" target="_blank" rel="noopener">comfy.org/download</a>. Launch Comfy Desktop from the Start Menu when it finishes.</li><li><strong>Choose Local</strong> when the setup asks "How do you want to run Comfy?" The Cloud option runs on Comfy's servers instead of your GPU.</li><li><strong>Tick the EULA box.</strong> It is required. The anonymous usage data and beta features boxes are ticked by default; untick them if you prefer.</li><li><strong>Leave "Express Install" unticked the first time.</strong> The wizard then lets you pick the install location; choose a drive with plenty of free space. If you do use Express Install, check that the detected GPU it names is your NVIDIA card.</li><li><strong>Launch your instance</strong> from the dashboard once the install finishes. ComfyUI opens as a canvas of connected boxes (nodes).</li></ol>
+<p><strong>Good to know:</strong></p>
+<ul><li>Downloaded models live in a shared library at <code>%LOCALAPPDATA%\Comfy-Desktop\ComfyUI-Shared</code>, along with your outputs.</li><li>When an update is available, a <strong>Desktop Update Ready</strong> button appears at the top of the window.</li><li>Uninstalling the app does not delete your models or outputs; those folders must be removed by hand (<a href="https://docs.comfy.org/installation/desktop/windows" target="_blank" rel="noopener">details</a>).</li></ul>
+<h2 id="your-first-image">Your first image</h2>
+<p>Start with <strong>Z-Image Turbo</strong> from the built-in templates. It gives Flux-level photorealism in 8 steps and runs on 8 GB of VRAM in its fp8 version (<a href="https://www.thundercompute.com/blog/z-image-turbo-comfyui" target="_blank" rel="noopener">guide</a>). Templates come pre-wired, so you skip building a workflow by hand.</p>
+<ol><li><strong>Open the template browser:</strong> Workflow &gt; Browse Workflow Templates.</li><li><strong>Pick "Z-Image-Turbo Text to Image."</strong> It sits in the getting-started group.</li><li><strong>Download the missing models</strong> when ComfyUI prompts you. Z-Image needs three files: the diffusion model, the text encoder (<code>qwen_3_4b</code>, about 7 GB) and the VAE (<code>ae.safetensors</code>).</li><li><strong>Under 16 GB of VRAM, swap in the fp8 model.</strong> Download <code>z_image_turbo_fp8_e4m3fn.safetensors</code> (<a href="https://huggingface.co/drbaph/Z-Image-Turbo-FP8/blob/main/z_image_turbo_fp8_e4m3fn.safetensors" target="_blank" rel="noopener">link</a>) into <code>models/diffusion_models</code>, then select it in the diffusion model loader box.</li><li><strong>Type a prompt and click Run.</strong> The image appears on the canvas and saves to your output folder.</li></ol>
+<p>If you get a gray, noisy image with no error, one of the three files is missing from its loader box.</p>
+<p><strong>Image models worth trying, once the first one works:</strong></p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Best for</th><th>VRAM needed</th><th>Notes</th></tr></thead><tbody><tr><td>Z-Image Turbo</td><td>Photorealism, general starter</td><td>8 GB (fp8); 14–16 GB (full)</td><td>8 steps; free for commercial use</td></tr><tr><td><a href="https://docs.comfy.org/tutorials/flux/flux-2-klein" target="_blank" rel="noopener">FLUX.2 Klein 4B</a></td><td>Fast generation and editing existing images</td><td>About 8.4 GB (distilled)</td><td>Also a built-in template</td></tr><tr><td>FLUX.1 Dev</td><td>High quality; large add-on library</td><td>About 12 GB (fp8)</td><td>20–50 steps; non-commercial license</td></tr><tr><td>SDXL</td><td>Anime and stylized art; biggest community library</td><td>About 8 GB</td><td>Older; needs more prompt tuning</td></tr></tbody></table></div>
+<h2 id="image-basics-settings-and-prompts">Image basics: settings and prompts</h2>
+<p>Keep the template's defaults at first and change one setting at a time. The settings live in the <strong>KSampler</strong> box. The biggest beginner mistake is copying old Stable Diffusion values onto newer "distilled" models, which are built for few steps and low CFG.</p>
+<div class="scroll"><table><thead><tr><th>Setting</th><th>What it does</th><th>Starting point</th></tr></thead><tbody><tr><td>Seed</td><td>The random starting noise. Same seed and settings give the same image.</td><td>Randomize while exploring; fix it once you like a result, then tweak the prompt</td></tr><tr><td>Steps</td><td>How many refinement passes the model makes</td><td>Distilled models: 4–8 (Z-Image: 8). SDXL and Flux.1 Dev: 20–40</td></tr><tr><td>CFG</td><td>How strictly the model follows the prompt</td><td>Distilled models: 1–2 (Z-Image: 1.5–2.0). SDXL: 5–8</td></tr><tr><td>Sampler / scheduler</td><td>The math used for each step</td><td>Leave the template's choice</td></tr><tr><td>Resolution</td><td>Output size in pixels</td><td>The model's native size, about 1024×1024. Upscale afterward rather than generating at 2K</td></tr></tbody></table></div>
+<p>On Z-Image, raising CFG to 4 or more makes images worse, not more accurate (<a href="https://www.thundercompute.com/blog/z-image-turbo-comfyui" target="_blank" rel="noopener">source</a>). If a prompt isn't landing, reword it or try a new seed.</p>
+<p><strong>Prompting modern models:</strong> write plain sentences, not keyword lists. Describe the subject, the setting, the lighting ("soft window light") and the framing ("medium close-up, 85mm lens, shallow depth of field"). Skip filler like "masterpiece, best quality, 8k"; newer models ignore it. SDXL is the exception: it responds better to comma-separated tags.</p>
+<h2 id="your-first-video">Your first video</h2>
+<p>Start with <strong>Wan 2.2</strong>, the open-source quality leader with the best ComfyUI support, and switch to <strong>LTX-2.3</strong> when you want speed or sound (<a href="https://insiderllm.com/guides/local-ai-video-generation/" target="_blank" rel="noopener">model guide</a>). Wan 2.2 is the version to download: the newer Wan 2.5 and 2.6 are cloud-only.</p>
+<ol><li><strong>Open the template browser</strong> and go to the video workflows. Pick a Wan 2.2 workflow that matches your VRAM tier from the table below.</li><li><strong>Start with image-to-video.</strong> Generate a still with Z-Image, then animate it. It is far easier to control than describing a whole scene from text.</li><li><strong>Keep the first run small:</strong> about 512 pixels wide and 49 frames. Raise resolution one step at a time after a run succeeds.</li><li><strong>Click Run and walk away.</strong> Check back in a few minutes.</li></ol>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Good at</th><th>VRAM it fits in</th><th>Time per ~5 s clip</th></tr></thead><tbody><tr><td>Wan 2.2 5B (TI2V)</td><td>Best starter; text or image to 720p video</td><td>About 8 GB</td><td>2–4 min on an RTX 4090</td></tr><tr><td>Wan 2.2 14B, quantized (GGUF)</td><td>Best open quality</td><td>6–8 GB at 480p with visible quality loss; 11–16 GB for a better quant</td><td>10–15 min at 480p on an RTX 3060 12 GB</td></tr><tr><td>LTX-2.3</td><td>Speed, plus synchronized audio</td><td>About 10 GB (quantized, 960×544); 16 GB (fp8, 720p)</td><td>Seconds on an RTX 4090</td></tr><tr><td>HunyuanVideo 1.5</td><td>Realistic faces and people</td><td>About 14 GB with offloading; 24 GB comfortable</td><td>About 75 s (distilled) on an RTX 4090</td></tr></tbody></table></div>
+<p>Expect your card to be slower than these benchmarks. An RTX 3090 takes about 40–50% longer than a 4090, and older mid-range cards slower still.</p>
+<p><strong>Speed tip:</strong> add the community <strong>Lightning LoRA</strong> to Wan 2.2. It cuts generation to 4 steps; one test went from a 40–50 minute render to 1–3 minutes, with lower peak VRAM (<a href="https://www.earngenix.com/tutorials/vram-hardware-guide-ai-video-comfyui" target="_blank" rel="noopener">source</a>).</p>
+<p><strong>Licenses:</strong> Wan 2.2 is Apache 2.0, free for any use. LTX-2.3 uses Lightricks' community license, free under $10M in revenue.</p>
+<h2 id="making-models-fit-your-vram">Making models fit your VRAM</h2>
+<p>Most "it won't run" problems are solved by downloading a smaller version of the same model, not by changing settings. Under 16 GB of VRAM, never download the full BF16/FP16 file "to be safe"; it will not load, and it wastes 20–40 GB of disk (<a href="https://www.earngenix.com/tutorials/vram-hardware-guide-ai-video-comfyui" target="_blank" rel="noopener">source</a>).</p>
+<p><strong>The file versions you will see:</strong></p>
+<ul><li><strong>BF16 / FP16:</strong> full precision. Best quality, largest file, most VRAM.</li><li><strong>FP8:</strong> half the size with quality close to full. Usually the fastest option that fits.</li><li><strong>GGUF (Q8 down to Q3):</strong> compressed further; lower numbers are smaller and lose more quality. Lowest VRAM floor, but needs the ComfyUI-GGUF loader node and leans on system RAM (32 GB recommended).</li><li><strong>Distilled:</strong> a version trained to finish in far fewer steps. Faster, slightly less detail.</li></ul>
+<p><strong>When you hit "CUDA out of memory":</strong></p>
+<ol><li>Confirm you loaded the FP8 or GGUF version, not the full one.</li><li>Lower the resolution or frame count. This is usually the real fix.</li><li>In ComfyUI, open Settings &gt; Server config and set VRAM management mode to <strong>lowvram</strong>.</li><li>Close other GPU-heavy apps, including games and browsers with hardware acceleration, then retry.</li></ol>
+<p><strong>When it runs but crawls:</strong> ComfyUI has quietly moved part of the model into system RAM because VRAM is full. Watch GPU usage in Task Manager; near 0% means it is offloading. Drop to a smaller version of the model.</p>
+<h2 id="finding-models-and-workflows-safely">Finding models and workflows safely</h2>
+<p>Get models from the template browser, Hugging Face or Civitai, only as <code>.safetensors</code> files, and treat custom nodes as software you are installing on your PC.</p>
+<ul><li><strong>Hugging Face</strong> is where most models are officially published. The Comfy-Org repositories repackage files so they drop straight into ComfyUI.</li><li><strong>Civitai</strong> hosts community fine-tunes and LoRAs. Check that each file's listed base model matches yours; for example, SDXL LoRAs don't work on Z-Image (<a href="https://www.thundercompute.com/blog/z-image-turbo-comfyui" target="_blank" rel="noopener">source</a>). It also hosts a lot of adult content, so set its content filters in your account settings.</li><li><strong>Prefer </strong><strong><code>.safetensors</code></strong><strong>.</strong> That format holds only model weights. Older <code>.ckpt</code>, <code>.pt</code> and <code>.pth</code> files can contain code that runs when loaded.</li><li><strong>Be careful with custom nodes.</strong> They are Python code with full access to your PC. In 2024, a node called ComfyUI_LLMVISION stole users' browser passwords and credit card details (<a href="https://404media.co/hackers-target-ai-users-with-malicious-stable-diffusion-tool-on-github" target="_blank" rel="noopener">404 Media</a>). Install only widely used, maintained nodes through the Manager, and be wary of shared workflows that require obscure ones.</li><li><strong>Keep ComfyUI on your own machine.</strong> Don't open it to the internet or your wider network.</li></ul>
+<p><strong>Tip:</strong> images made in ComfyUI carry their workflow inside the PNG. Drag one onto the canvas to load the exact setup that made it.</p>
+<h2 id="next-steps-and-when-to-upgrade">Next steps, and when to upgrade</h2>
+<p>Once basic images and clips work, these add the most control. Each has a built-in template or a well-known workflow.</p>
+<ul><li><strong>LoRAs:</strong> small add-on files that steer a model toward a style or character. Use one trained on your base model, at strength 0.6–1.0; drop each to 0.3–0.5 when stacking several (<a href="https://www.thundercompute.com/blog/z-image-turbo-comfyui" target="_blank" rel="noopener">source</a>).</li><li><strong>Image editing:</strong> FLUX.2 Klein and Qwen-Image-Edit templates change an existing image from a text instruction.</li><li><strong>ControlNet:</strong> guides composition using a pose, depth map or outline taken from a reference image.</li><li><strong>Upscaling:</strong> generate at native size, then upscale and run a second pass at about 0.3 denoise to add detail without changing the image.</li><li><strong>Video polish:</strong> upscale clips with RealESRGAN and smooth motion with RIFE frame interpolation (<a href="https://insiderllm.com/guides/local-ai-video-generation/" target="_blank" rel="noopener">source</a>).</li></ul>
+<p><strong>Upgrade when your card is the bottleneck, not before.</strong> The signs are constant out-of-memory errors at the settings you want, or waits long enough that you stop experimenting. For video, 16 GB is the minimum worth buying, and 24 GB runs every current model (<a href="https://insiderllm.com/guides/local-ai-video-generation/" target="_blank" rel="noopener">source</a>).</p>
+<p><strong>Rent before you buy.</strong> RunPod lists an RTX 4090 at about $0.34–0.69 an hour with one-click ComfyUI templates (<a href="https://www.earngenix.com/tutorials/vram-hardware-guide-ai-video-comfyui" target="_blank" rel="noopener">source</a>, July 2026). A few hours shows you what a 24 GB card would change. Stop the pod when you finish, since billing runs until you do.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://docs.comfy.org/installation/desktop/overview" target="_blank" rel="noopener">Comfy Desktop overview</a> and <a href="https://docs.comfy.org/installation/desktop/windows" target="_blank" rel="noopener">Windows install</a>, Comfy docs</li><li><a href="https://docs.comfy.org/tutorials/flux/flux-2-klein" target="_blank" rel="noopener">FLUX.2 Klein guide</a>, Comfy docs</li><li><a href="https://www.thundercompute.com/blog/z-image-turbo-comfyui" target="_blank" rel="noopener">Z-Image Turbo in ComfyUI</a>, Thunder Compute (updated Oct 2026)</li><li><a href="https://www.serverman.co.uk/?p=5509" target="_blank" rel="noopener">Best models for ComfyUI in 2026</a>, Serverman</li><li><a href="https://www.earngenix.com/tutorials/vram-hardware-guide-ai-video-comfyui" target="_blank" rel="noopener">VRAM &amp; hardware guide for local AI video</a>, Earngenix (July 2026)</li><li><a href="https://insiderllm.com/guides/local-ai-video-generation/" target="_blank" rel="noopener">Best local AI video: Wan vs LTX-2.3</a>, InsiderLLM (updated Aug 2026)</li><li><a href="https://404media.co/hackers-target-ai-users-with-malicious-stable-diffusion-tool-on-github" target="_blank" rel="noopener">Malicious ComfyUI node report</a>, 404 Media</li></ul>
+</main>
+<nav class="toc" aria-label="Contents">
+<div class="toc-head"><b>Contents</b><button class="toc-close" type="button" aria-label="Close contents">&times;</button></div>
+<ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#install-comfyui">Install ComfyUI</a></li><li><a href="#your-first-image">Your first image</a></li><li><a href="#image-basics-settings-and-prompts">Image basics: settings and prompts</a></li><li><a href="#your-first-video">Your first video</a></li><li><a href="#making-models-fit-your-vram">Making models fit your VRAM</a></li><li><a href="#finding-models-and-workflows-safely">Finding models and workflows safely</a></li><li><a href="#next-steps-and-when-to-upgrade">Next steps, and when to upgrade</a></li><li><a href="#sources">Sources</a></li></ul>
+</nav>
+</div>
+<div class="shade" hidden></div>
+<script>
+// Behaviour for an imported document. convert.py copies this into every page.
+// It does three things: the Back button, the Contents panel, and (for a
+// document with chapters) showing one chapter at a time.
+
+(() => {
+  const $ = sel => document.querySelector(sel);
+  const all = sel => [...document.querySelectorAll(sel)];
+  document.documentElement.classList.add('js');
+
+  // Back goes to the Homepage folder this file sits in, wherever that is.
+  const back = $('.back');
+  const at = location.pathname.lastIndexOf('/files/');
+  if (back && at >= 0) {
+    const folder = location.pathname.slice(at + 7).split('/').slice(0, -1).join('/');
+    back.href = location.pathname.slice(0, at + 1) + '#/' + (folder ? folder + '/' : '');
+  }
+
+  // Contents panel
+  const toc = $('.toc');
+  const shade = $('.shade');
+  const openToc = on => {
+    toc.classList.toggle('open', on);
+    shade.hidden = !on;
+    if (on) { const cur = toc.querySelector('a.on'); if (cur) cur.scrollIntoView({ block: 'center' }); }
+  };
+  $('.toc-open').addEventListener('click', () => openToc(true));
+  $('.toc-close').addEventListener('click', () => openToc(false));
+  shade.addEventListener('click', () => openToc(false));
+  toc.addEventListener('click', e => { if (e.target.closest('a')) openToc(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openToc(false); });
+
+  // Chapters
+  const tabs = all('.tab');
+  const memory = 'homepage.doc.' + location.pathname;
+  const remember = id => { try { localStorage.setItem(memory, id); } catch { /* private mode */ } };
+  const recall = () => { try { return localStorage.getItem(memory); } catch { return null; } };
+
+  function show(tab) {
+    for (const t of tabs) t.classList.toggle('on', t === tab);
+    for (const a of all('.toc a[data-tab]')) a.classList.toggle('on', a.dataset.tab === tab.id);
+    for (const ul of all('.toc ul[data-for]')) ul.hidden = ul.dataset.for !== tab.id;
+    document.title = (tab.dataset.name ? tab.dataset.name + ' · ' : '') + document.body.dataset.title;
+    remember(tab.id);
+  }
+
+  function go(jump) {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* odd link */ }
+    const target = id && document.getElementById(id);
+    if (tabs.length) {
+      const tab = (target && target.closest('.tab')) || (!id && document.getElementById(recall() || '')) || tabs[0];
+      show(tab);
+      if (!jump) return;
+      if (target && target !== tab) target.scrollIntoView();
+      else scrollTo(0, 0);
+    }
+  }
+
+  addEventListener('hashchange', () => go(true));
+  go(!!location.hash);
+
+  // Highlight the section being read, in the Contents list.
+  const links = all('.toc a[href^="#"]:not([data-tab])')
+    .map(a => [document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))), a])
+    .filter(([heading]) => heading);
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let current = null;
+    for (const [heading, a] of links) {
+      if (heading.offsetParent && heading.getBoundingClientRect().top < 140) current = a;
+    }
+    for (const [, a] of links) a.classList.toggle('on', a === current);
+  };
+  if (links.length) {
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+    addEventListener('hashchange', mark);
+    mark();
+  }
+})();
+</script>
+</body>
+</html>

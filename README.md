@@ -24,6 +24,7 @@ One file can be 100 MB at most, or 25 MB when uploading through the GitHub websi
 
 - Notes (`.md`, `.txt`), tables (`.csv`) and other plain-text files are shown on the site itself, with an **Edit** button that opens the file on GitHub.
 - PDFs, pictures, audio and video are opened by the browser.
+- Web pages (`.html`) open as pages of their own, with a **Homepage** button to come back.
 - Word, Excel and PowerPoint files are previewed on an iPhone and downloaded on a computer.
 
 ## Put it on your iPhone
@@ -41,6 +42,7 @@ In this repository on GitHub: **Settings › Pages › Build and deployment › 
 
 - `index.html`, `style.css`, `app.js`: the site.
 - `tools/build-index.mjs`: lists everything in `files/` into `files.json`. GitHub runs it on every push (`.github/workflows/pages.yml`), so there's nothing to run by hand.
+- `tools/import-doc/`: turns a Word export of a Claude doc into one self-contained web page (formulas, diagrams and code included). To use it, run `npm install` in that folder once, then `python3 tools/import-doc/convert.py IN.docx "files/Name.html"`. It needs Python with Pillow, and Node.js.
 - `sw.js`: keeps copies of what you've opened, for when there's no signal.
 - `vendor/marked.min.js`: [marked](https://github.com/markedjs/marked), which turns Markdown notes into formatted pages.
 

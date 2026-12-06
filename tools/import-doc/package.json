@@ -1,0 +1,10 @@
+{
+  "name": "import-doc",
+  "private": true,
+  "description": "Helpers for convert.py: draws formulas and colours code.",
+  "type": "module",
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "mathjax-full": "^3.2.2"
+  }
+}

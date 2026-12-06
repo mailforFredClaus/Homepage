@@ -22,6 +22,7 @@ To make a folder, choose **Write a note** and type the folder name, a slash, the
 | --- | --- |
 | Notes (`.md`, `.txt`) and tables (`.csv`) | Shown on this site, with an **Edit** button |
 | PDFs, pictures, audio, video | Opened by your browser |
+| Web pages (`.html`) | Opened as a page of their own; tap **Homepage** to come back |
 | Word, Excel, PowerPoint | Previewed on iPhone; downloaded on a computer |
 | Anything else (zip and so on) | Downloaded |
 
