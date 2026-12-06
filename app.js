@@ -90,6 +90,8 @@
     return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
+  // A web page is listed by its name alone; the badge already says what it is.
+  const showName = path => baseName(path).replace(/\.html?$/i, '');
   const typeText = path => (ext(path) ? ext(path).toUpperCase() : 'File');
   const metaText = f => [typeText(f.path), sizeText(f.size), dateText(f.date)].filter(Boolean).join(' · ');
 
@@ -127,7 +129,7 @@
     const where = showFolder && dirName(f.path) ? dirName(f.path).replaceAll('/', ' › ') + ' · ' : '';
     return el('a', { class: 'item', href: here ? '#/' + enc(f.path) : fileUrl(f.path) },
       badge(f),
-      el('div', null, el('h3', { text: baseName(f.path) }), el('p', { text: where + metaText(f) })),
+      el('div', null, el('h3', { text: showName(f.path) }), el('p', { text: where + metaText(f) })),
       svg(ICON_GO, 'go'));
   }
 
@@ -145,7 +147,7 @@
   function sortFiles(files) {
     return files.slice().sort(sort === 'new'
       ? (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : byName(a.path, b.path))
-      : (a, b) => byName(baseName(a.path), baseName(b.path)) || byName(a.path, b.path));
+      : (a, b) => byName(showName(a.path), showName(b.path)) || byName(a.path, b.path));
   }
 
   function crumbs(folder, searching) {

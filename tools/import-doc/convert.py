@@ -467,18 +467,18 @@ TEMPLATE = '''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#b8d0f5">
+<meta name="theme-color" content="#ffffff">
 <title>{title}</title>
 <style>
 {css}</style>
 </head>
 <body data-title="{title}">
-<div class="shell">
 <div class="bar">
-<a class="pill back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Homepage</a>
+<a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Homepage</a>
 <span class="grow"></span>
-<button class="pill toc-open" type="button">Contents</button>
+<button class="toc-open" type="button">Contents</button>
 </div>
+<div class="shell">
 <main class="page">
 {body}
 </main>
