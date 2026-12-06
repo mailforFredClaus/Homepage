@@ -11,10 +11,9 @@
    makes, so each page is one file that needs nothing else.
 
    It is meant to read like a document, not like the Homepage file list: a
-   white sheet, book-style type, and a thin bar at the top. */
+   white sheet, plain type, and a thin bar at the top. */
 
 :root {
-  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ink: #1b1c1e;
@@ -33,7 +32,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: calc(var(--safe-top) + var(--bar) + 18px); -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--serif); color: var(--ink); background: var(--paper); }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 button { font: inherit; color: inherit; }
 
@@ -78,8 +77,8 @@ button { font: inherit; color: inherit; }
 .page {
   padding: 30px 20px calc(var(--safe-bottom) + 56px);
   background: var(--paper);
-  font-size: 18px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.62;
   overflow-wrap: break-word;
 }
 @media (min-width: 880px) {
@@ -88,20 +87,20 @@ button { font: inherit; color: inherit; }
   .page { padding: 72px 84px 80px; border: 1px solid #dededa; box-shadow: 0 1px 3px rgba(0, 0, 0, .05); }
 }
 
-.page h1, .page h2, .page h3, .page h4 { font-family: var(--serif); font-weight: 700; line-height: 1.22; color: #111214; }
-.page h1 { margin: 0 0 10px; font-size: 31px; letter-spacing: -.012em; }
-.page h2 { margin: 2.1em 0 .6em; font-size: 25px; letter-spacing: -.008em; }
-.page h3 { margin: 1.8em 0 .5em; font-size: 20.5px; }
-.page h4 { margin: 1.6em 0 .4em; font-size: 18px; }
+.page h1, .page h2, .page h3, .page h4 { font-weight: 700; line-height: 1.24; color: #111214; }
+.page h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: -.022em; }
+.page h2 { margin: 2.1em 0 .6em; font-size: 23.5px; letter-spacing: -.016em; }
+.page h3 { margin: 1.8em 0 .5em; font-size: 19.5px; letter-spacing: -.01em; }
+.page h4 { margin: 1.6em 0 .4em; font-size: 17px; }
 .page h1 + h2, .page .meta + h2 { margin-top: 1.3em; }
-@media (min-width: 880px) { .page h1 { font-size: 38px; } .page h2 { font-size: 27px; } }
+@media (min-width: 880px) { .page h1 { font-size: 36px; } .page h2 { font-size: 25px; } }
 
 .meta { margin: 0 0 2em; color: var(--muted); font-family: var(--sans); font-size: 14px; }
 .page p, .page ul, .page ol, .page blockquote, .page pre, .page figure, .page .scroll, .page .math { margin: 0 0 1.1em; }
 .page ul, .page ol { padding-left: 1.5em; }
 .page li { margin: .3em 0; }
 .page li > ul, .page li > ol { margin: .3em 0 0; }
-.page b, .page strong { font-weight: 700; }
+.page b, .page strong { font-weight: 650; }
 .page > :last-child, .tab > :last-child { margin-bottom: 0; }
 
 .page blockquote { padding: 1px 0 1px 18px; border-left: 3px solid #c8c8c2; color: var(--soft); }
